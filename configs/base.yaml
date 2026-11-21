@@ -1,0 +1,94 @@
+# ============================================================
+# configs/base.yaml
+# Single source of truth for ALL hyperparameters.
+# Every script reads this file; nothing is hardcoded.
+# ============================================================
+
+# ------------------------------------------------------------------
+# Paths  (relative to repo root; scripts resolve to absolute)
+# ------------------------------------------------------------------
+paths:
+  data_root:    "data/"             # raw downloaded data lands here
+  dataset_dir:  "data/dataset/"     # organised images + labels
+  results_root: "results/"
+
+# ------------------------------------------------------------------
+# Dataset  — FracAtlas (Abedeen et al., Scientific Data 2023)
+# License: CC BY 4.0  |  DOI: 10.6084/m9.figshare.22363012
+# ------------------------------------------------------------------
+dataset:
+  name: "fracatlas"
+  num_classes: 1
+  class_names: ["fracture"]
+  image_size: 640
+
+  # Total: 4083 images (717 fractured / 3366 non-fractured)
+  # We use ALL images: positives provide box targets; negatives are hard negatives.
+  total_images: 4083
+  fractured_images: 717
+  fracture_instances: 922           # some images have multiple boxes
+
+  # Split ratios (must sum to 1.0)
+  # Applied to the FULL 4083-image pool, stratified so each split
+  # keeps the same ~1:4.7 fractured:non-fractured ratio.
+  train_ratio: 0.70
+  val_ratio:   0.15
+  test_ratio:  0.15
+
+  # Patient leakage handling:
+  # No patient IDs in filenames. The dataset.csv 'multi_view' column
+  # flags images from the same patient case. We group multi-view images
+  # before splitting to avoid same-case images crossing splits.
+  patient_id_available: false
+  multi_view_grouping: true         # use dataset.csv multi_view flag
+
+  # Figshare download (pre-verified YOLO annotations included)
+  figshare_doi: "10.6084/m9.figshare.22363012"
+
+# ------------------------------------------------------------------
+# Training (shared across ALL runs)
+# ------------------------------------------------------------------
+training:
+  model:      "yolov8n.pt"          # nano checkpoint — downloads automatically
+  epochs:     50                    # adjusted for Colab T4 budget (~17 min/run)
+  batch_size: 16
+  image_size: 640
+  optimizer:  "SGD"
+  lr0:        0.01
+  lrf:        0.01                  # final LR = lr0 * lrf
+  momentum:   0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  patience:   30                    # proportionally reduced for 50-epoch runs
+  seeds: [42, 7]                   # 2 seeds (add 123 only if time remains)
+
+  # Augmentation (Ultralytics mosaic defaults; set 0.0 to disable)
+  mosaic:   1.0
+  mixup:    0.0
+  degrees:  0.0                    # no rotation — X-rays have orientation meaning
+  flipud:   0.0                    # no vertical flip
+  fliplr:   0.5
+
+# ------------------------------------------------------------------
+# Loss comparison (Phase 2)
+# ------------------------------------------------------------------
+loss_sweep:
+  losses: ["iou", "giou", "diou", "ciou"]
+  # EIoU/SIoU excluded: availability in ultralytics 8.2.87 to be verified.
+  # If confirmed available, add "eiou" to this list before running Phase 2.
+
+# ------------------------------------------------------------------
+# Deployment benchmark (Phase 3)
+# ------------------------------------------------------------------
+benchmark:
+  export_formats: ["onnx"]         # add "int8" if calibration data ready
+  num_warmup_runs: 10
+  num_timed_runs:  100
+  batch_size: 1
+  num_threads: 4                   # CPU threads for ONNX Runtime; record this
+
+# ------------------------------------------------------------------
+# Reproducibility
+# ------------------------------------------------------------------
+seed: 42
+deterministic: true

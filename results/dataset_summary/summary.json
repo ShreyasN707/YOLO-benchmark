@@ -1,0 +1,47 @@
+{
+  "train": {
+    "n_total": 2858,
+    "n_fractured": 503,
+    "n_background": 2355,
+    "n_boxes": 641,
+    "avg_boxes_per_fractured": 1.2743538767395626,
+    "resolution": {
+      "width_mean": 558.9027291812456,
+      "height_mean": 633.3901329601119,
+      "width_min": 373,
+      "width_max": 2880,
+      "height_min": 214,
+      "height_max": 2880
+    }
+  },
+  "val": {
+    "n_total": 613,
+    "n_fractured": 108,
+    "n_background": 505,
+    "n_boxes": 142,
+    "avg_boxes_per_fractured": 1.3148148148148149,
+    "resolution": {
+      "width_mean": 569.4110929853181,
+      "height_mean": 647.1141924959217,
+      "width_min": 296,
+      "width_max": 2880,
+      "height_min": 373,
+      "height_max": 2880
+    }
+  },
+  "test": {
+    "n_total": 613,
+    "n_fractured": 109,
+    "n_background": 504,
+    "n_boxes": 142,
+    "avg_boxes_per_fractured": 1.3027522935779816,
+    "resolution": {
+      "width_mean": 549.9037520391518,
+      "height_mean": 625.8825448613377,
+      "width_min": 181,
+      "width_max": 2880,
+      "height_min": 373,
+      "height_max": 2880
+    }
+  }
+}

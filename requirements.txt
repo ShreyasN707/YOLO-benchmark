@@ -1,0 +1,26 @@
+# ============================================================
+# requirements.txt
+# Environment: Linux x86_64, Conda env: ML (Python 3.10)
+# Framework: TensorFlow 2.21 + Keras 3
+# ============================================================
+
+# Deep learning framework
+tensorflow>=2.16.0
+keras>=3.0.0
+
+# Data, numerics, and image processing
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+Pillow>=10.0.0
+opencv-python-headless>=4.9.0
+
+# Visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Utilities
+PyYAML>=6.0
+tqdm>=4.66.0
+nbformat>=5.9.0

@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environments
+.env
+.venv/
+env/
+venv/
+
+# Data (too large for git; documented separately)
+data/
+*.zip
+*.tar.gz
+*.csv.gz
+
+# Ultralytics run artifacts
+runs/
+wandb/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Results (keep CSVs/JSONs; ignore model weights unless LFS)
+results/**/*.pt
+results/**/*.onnx
+
+# IDE
+.vscode/
+.idea/
